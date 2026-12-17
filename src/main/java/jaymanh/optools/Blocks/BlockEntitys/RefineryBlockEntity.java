@@ -6,6 +6,7 @@ import jaymanh.optools.Items.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.ContainerHelper;
@@ -22,7 +23,6 @@ import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.common.extensions.IPlayerExtension;
 import org.jetbrains.annotations.Nullable;
 
 public class RefineryBlockEntity extends BaseContainerBlockEntity implements MenuProvider, ImplementedInventory, WorldlyContainer {
@@ -120,8 +120,13 @@ public class RefineryBlockEntity extends BaseContainerBlockEntity implements Men
         return null;
     }
 
+    @Override
+    public void writeClientSideData(ServerPlayer player, AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(this.worldPosition);
+    }
+
     public void openScreen(ServerPlayer player) {
-        ((IPlayerExtension) player).openMenu(this, buf -> buf.writeBlockPos(this.worldPosition));
+        player.openMenu(this);
     }
 
     private void resetProgress() {
