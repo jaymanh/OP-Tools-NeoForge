@@ -8,7 +8,7 @@ This is the **NeoForge** edition of OP Tools. The Fabric version lives at [OP-To
 
 | Minecraft | NeoForge | Mod version |
 |-----------|----------|-------------|
-| 1.21.1    | 21.1.234 | 1.8.3       |
+| 1.21.1    | 21.1.234 | 1.8.6       |
 
 ## Modrinth
 
@@ -39,9 +39,9 @@ Requirements: **Java 21**, Gradle (wrapper included).
 ```
 
 <<<<<<< Updated upstream
-Built JAR output: `build/libs/op_tools-<version>+<minecraft>.jar` (e.g. `op_tools-1.8.3+1.21.8.jar`)
+Built JAR output: `build/libs/op_tools-<version>+<minecraft>.jar` (e.g. `op_tools-1.8.6+1.21.8.jar`)
 =======
-Built JAR output: `build/libs/op_tools-<version>+<minecraft>.jar` (e.g. `op_tools-1.8.3+1.21.1.jar`)
+Built JAR output: `build/libs/op_tools-<version>+<minecraft>.jar` (e.g. `op_tools-1.8.6+1.21.1.jar`)
 >>>>>>> Stashed changes
 
 ## Issues
